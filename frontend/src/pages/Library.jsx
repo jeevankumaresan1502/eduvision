@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api.js";
+import Explain from "../components/Explain.jsx";
 import OhmsLaw from "../visuals/OhmsLaw.jsx";
 
 const button = "w-full rounded-lg border border-slate-700 px-4 py-3 text-left hover:border-indigo-400";
@@ -34,10 +35,11 @@ export default function Library() {
       {error && <p className="text-red-400">{error}</p>}
       {!error && !items && <p>Loading…</p>}
 
-      {isTopic && current.name.includes("Ohm") ? (
-        <OhmsLaw />
-      ) : isTopic ? (
-        <p className="text-indigo-300">You chose: {current.name}. The lesson for this topic is not added yet.</p>
+      {isTopic ? (
+        <div className="space-y-6">
+          {current.name.includes("Ohm") && <OhmsLaw />}
+          <Explain key={current.id} topicId={current.id} />
+        </div>
       ) : (
         items?.map((node) => (
           <button key={node.id} className={button} onClick={() => setPath([...path, node])}>

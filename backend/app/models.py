@@ -31,3 +31,13 @@ class LoginToken(Base):
     token_hash: Mapped[str] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     expires_at: Mapped[float]
+
+
+class AIExplanation(Base):
+    """Saved AI answers, so the same topic and language is paid for only once."""
+
+    __tablename__ = "ai_explanations"
+
+    topic_id: Mapped[int] = mapped_column(ForeignKey("nodes.id"), primary_key=True)
+    language: Mapped[str] = mapped_column(primary_key=True)
+    content: Mapped[str]
