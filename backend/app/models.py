@@ -13,3 +13,21 @@ class Node(Base):
     parent_id: Mapped[int | None] = mapped_column(ForeignKey("nodes.id"), index=True)
     type: Mapped[str]
     name: Mapped[str]
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+    password_hash: Mapped[str]
+    role: Mapped[str] = mapped_column(default="student")
+
+
+class LoginToken(Base):
+    __tablename__ = "login_tokens"
+
+    token_hash: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    expires_at: Mapped[float]

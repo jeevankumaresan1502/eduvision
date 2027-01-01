@@ -4,9 +4,11 @@ from sqlalchemy.orm import Session
 
 from .database import Base, engine, get_db
 from .models import Node
+from .routers import auth
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="EduVision AI")
+app.include_router(auth.router)
 
 
 @app.get("/api/v1/health")
