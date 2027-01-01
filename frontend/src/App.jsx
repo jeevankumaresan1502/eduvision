@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import AuthPage from "./pages/AuthPage.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import Library from "./pages/Library.jsx";
 
 function Landing() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/login" element={<AuthPage key="login" />} />
           <Route path="/register" element={<AuthPage key="register" isRegister />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/library/:kind" element={<Library />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
