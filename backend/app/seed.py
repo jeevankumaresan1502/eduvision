@@ -1,7 +1,21 @@
 from sqlalchemy import select
 
 from .database import Base, SessionLocal, engine
-from .models import Node
+from .models import Node, Question
+
+# topic: (question, choices separated by |, index of the right choice)
+QUESTIONS = {
+    "Electric Current and Ohm's Law": [
+        ("A 12 V battery is connected to 4 Ω. What is the current?", "48 A|3 A|8 A", 1),
+        ("What is the unit of resistance?", "Volt|Ampere|Ohm", 2),
+        ("Voltage stays the same and resistance doubles. The current...", "halves|doubles|stays the same", 0),
+    ],
+    "Stack": [
+        ("Which order does a stack follow?", "First in, first out|Last in, first out|Random", 1),
+        ("Push 1, 2, 3 and then pop once. What comes out?", "1|2|3", 2),
+        ("Which operation adds an item?", "Push|Pop|Peek", 0),
+    ],
+}
 
 # Sample data only. Check it against the official syllabus before the demo.
 PATHS = [
@@ -28,6 +42,10 @@ def seed():
                     db.add(node)
                     db.flush()
                 parent_id = node.id
+        for topic, items in QUESTIONS.items():
+            node = db.scalar(select(Node).where(Node.type == "topic", Node.name == topic))
+            if not db.scalar(select(Question).where(Question.topic_id == node.id)):
+                db.add_all(Question(topic_id=node.id, text=t, options=o, correct=c) for t, o, c in items)
         db.commit()
 
 

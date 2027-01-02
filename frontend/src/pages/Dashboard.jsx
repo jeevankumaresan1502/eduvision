@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Progress from "../components/Progress.jsx";
 import { api } from "../api.js";
 
 export default function Dashboard() {
@@ -31,6 +32,7 @@ export default function Dashboard() {
         <Link to="/library/school" className="rounded-lg bg-indigo-600 px-6 py-3">School</Link>
         <Link to="/library/college" className="rounded-lg bg-indigo-600 px-6 py-3">College</Link>
       </div>
+      <Progress />
       <button onClick={logout} className="mt-8 rounded-lg border border-slate-600 px-6 py-2">Logout</button>
     </div>
   );

@@ -41,3 +41,23 @@ class AIExplanation(Base):
     topic_id: Mapped[int] = mapped_column(ForeignKey("nodes.id"), primary_key=True)
     language: Mapped[str] = mapped_column(primary_key=True)
     content: Mapped[str]
+
+
+class Question(Base):
+    __tablename__ = "questions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    topic_id: Mapped[int] = mapped_column(ForeignKey("nodes.id"), index=True)
+    text: Mapped[str]
+    options: Mapped[str]  # choices separated by |
+    correct: Mapped[int]  # 0 is the first choice
+
+
+class QuizAttempt(Base):
+    __tablename__ = "quiz_attempts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    topic_id: Mapped[int] = mapped_column(ForeignKey("nodes.id"))
+    score: Mapped[int]
+    total: Mapped[int]

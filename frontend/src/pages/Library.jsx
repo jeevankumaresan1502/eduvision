@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api.js";
 import Explain from "../components/Explain.jsx";
+import Quiz from "../components/Quiz.jsx";
 import OhmsLaw from "../visuals/OhmsLaw.jsx";
 
 const button = "w-full rounded-lg border border-slate-700 px-4 py-3 text-left hover:border-indigo-400";
@@ -39,6 +40,7 @@ export default function Library() {
         <div className="space-y-6">
           {current.name.includes("Ohm") && <OhmsLaw />}
           <Explain key={current.id} topicId={current.id} />
+          <Quiz key={`quiz-${current.id}`} topicId={current.id} />
         </div>
       ) : (
         items?.map((node) => (
